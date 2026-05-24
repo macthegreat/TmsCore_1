@@ -222,6 +222,27 @@ foreach (var entry in ranked)
 decimal Average = student1.Average(s => s.GPA);
 Console.WriteLine($"AverageGPA:{Average:F2}");
 
+// grouping by standing
+
+var grouppy=student1.GroupBy(s => s.GPA switch
+{
+    >= 3.5m => "Honors",
+    >= 2.0m => "Good Standing",
+    _ => "Academic Warning"
+} );
+
+Console.WriteLine($"\n Academic report");
+foreach(var gr in grouppy)
+{
+    Console.WriteLine($"\n{gr.Key} : {gr.Count()}");
+
+}
+string[] backendCourses = ["C#", "ASP.NET Core"];
+string[] frontendCourses = ["TypeScript", "Angular"];
+string[] allCourses=[..backendCourses,..frontendCourses];
+Console.WriteLine($"{string.Join(", ", allCourses)}");
+    
+
 
     
 
