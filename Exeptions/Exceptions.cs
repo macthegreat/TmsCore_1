@@ -1,26 +1,29 @@
 // Custom exception for database-related errors
-public class TmsDatabaseException : Exception {
-public string Operation { get; }
-public TmsDatabaseException(string operation, string message) : base(message)
+public class TmsDatabaseException : Exception
 {
-Operation = operation;
-}
-public TmsDatabaseException(string operation, string message, Exception innerException) : base(message, innerException)
- 
-{
-Operation = operation;
-} 
+    public string Operation { get; }
+    public TmsDatabaseException(string operation, string message) : base(message)
+    {
+        Operation = operation;
+    }
+    public TmsDatabaseException(string operation, string message, Exception innerException) : base(message, innerException)
+
+    {
+        Operation = operation;
+    }
 }
 // Custom exception for validation errors during enrollment
-public class CapacityReachedException : InvalidOperationException {
-public string CourseCode { get; }
-public CapacityReachedException(string courseCode)
-: base($"Course {courseCode} has reached maximum capacity.")
+public class CapacityReachedException : InvalidOperationException
 {
-CourseCode = courseCode;
+    public string CourseCode { get; }
+    public CapacityReachedException(string courseCode)
+    : base($"Course {courseCode} has reached maximum capacity.")
+    {
+        CourseCode = courseCode;
+    }
+    public CapacityReachedException(string courseCode, Exception innerException)
+    : base($"Course {courseCode} has reached maximum capacity.", innerException)
+    {
+        CourseCode = courseCode;
+    }
 }
-public CapacityReachedException(string courseCode, Exception innerException)
-: base($"Course {courseCode} has reached maximum capacity.", innerException)
-{
-CourseCode = courseCode;
-} }
